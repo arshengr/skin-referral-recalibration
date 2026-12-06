@@ -15,7 +15,12 @@ Threshold methods (all except ORACLE use NO target labels):
            ("certify or refuse").
   QTC      quantile threshold matching (Yilmaz & Heckel): keep the source auto-clear fraction on the target
   QTC_LS   QTC with the auto-clear fraction rescaled by the EM-estimated target benign prevalence
-  ORACLE_n uses n labeled target malignant cases (few-label reference, not label-free)
+  ORACLE_n uses n labeled target malignant cases (few-label reference, not label-free).
+           NOTE: in this function the n malignant IMAGES are drawn once and are NOT removed from
+           evaluation (used for Tables 4-5 and Fig. 4 of the paper, which say so). The lesion-disjoint,
+           repeated version (whole lesions drawn, all their images excluded from evaluation, 50 draws)
+           is section R2 of notebooks/skin_referral_revision_kaggle.ipynb (Supplementary Table S9), and
+           the few-label rule is section Z2 of notebooks/skin_referral_extensions_kaggle.ipynb.
 """
 import numpy as np
 from sklearn.linear_model import LogisticRegression
