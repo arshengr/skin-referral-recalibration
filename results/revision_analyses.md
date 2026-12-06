@@ -49,7 +49,7 @@ alpha .10: kNN q.5 .065/.061/.921/.204 ; entropy q.5 .155 ; maxprob q.5 .154
 ## R7 paired SRC vs WCP (54 runs)
 a.05: both break 20, only SRC 32, only WCP 0, neither 2 ; dmiss .127 (hier. bootstrap 95% CI .055-.205) ; dref .142 (.047-.242)
 a.10: both 22, only SRC 32, only WCP 0, neither 0 ; dmiss .161 (.024-.296) ; dref .184 (.025-.335)
-linear mixed model not reported (fit failed); hierarchical bootstrap used instead
+first mixed-model attempt failed (duplicate index); refitted in X2 below
 ## R8 class-specific miss, alpha .05 (SRC -> WCP), n malignant images
 BCN: AKIEC(AK) 1088 .265->.061 ; BCC 3670 .158->.034 ; MEL 4626 .157->.052 ; SCC 558 .208->.049
 MILK: AKIEC(AK+SCC in situ) 292 .185->.119 ; BCC 2408 .120->.058 ; MAL_OTH(keratoacanthoma etc) 171 .238->.144 ; MEL 197 .143->.136 ; SCC 310 .191->.106
@@ -66,3 +66,22 @@ HAM: 11720 listed -> 11719 (1 other cleaning exclusion) ; 8837 lesions ; mal 230
 BCN: 18946 listed -> -314 Scar (unmapped) -> -1156 other cleaning -> 17476 (4981 les) -> -65 near-dup of HAM -> 17411 (4979 les); mal 9942 mel 4626
 MILK: 10480 listed (5240 dermoscopic) -> -21 unmapped rare dx -> -68 other cleaning -> 5151 -> -985 id overlap with HAM -> -17 near-dup -> 4149 ; mal 3378 mel 197
 PAD: 2298 -> -15 near-dup -> 2283 (1634 les; 1641 before) ; mal 1818 mel 52
+## X1 ACK sensitivity PAD (all 18 runs mean; SD; breaks)
+a.05 SRC main .2067 (.0756) ref .7572 br 1.0 | SRC ACK-benign .1468 (.0611) br .944 (n mal 1088 vs 1818)
+a.05 WCP main .0147 (.0161) ref .9775 br 0 | WCP ACK-benign .0140 (.0171) br .056
+a.10 SRC main .3188 / benign .2380 (br 1.0/.889) ; WCP main .0377 / benign .0305 (br .111/0) ref .948
+single ConvNeXt s42 a.05 (lesion bootstrap 1000): SRC main .1029 (.0879-.1175) benign .0671 (.0517-.0839) ref .858 (.843-.872); WCP main .0072 (.0037-.0114) benign .0083 (.0036-.0144) ref .989 (.984-.993)
+single a.10: SRC main .1414 (.1256-.1578) benign .0928 (.0743-.1120) ref .788; WCP main .0116 (.007-.0168) benign .0129 (.0068-.0209) ref .982
+## X2 mixed models (REML; WCP - SRC effect, 95% CI)
+spec A (rand intercept model; fixed site+seed): a.05 singular; a.10 miss -0.161 (-0.200,-0.122)
+spec B (rand int model + vc seed-in-model; fixed site): a.05 miss -0.127 (-0.147,-0.107), ref +0.142 (0.116,0.169); a.10 miss -0.161 (-0.196,-0.126), ref +0.184 (0.144,0.225)
+spec C (rand int + rand method slope by model; fixed site): a.05 miss -0.127 (-0.169,-0.085) p<1e-5, ref +0.142 (0.083,0.201); a.10 miss -0.161 (-0.237,-0.085) p=3e-5, ref +0.184 (0.102,0.267) p=1e-5 ; all converged
+## Y1 domain-classifier specification (a.05, 54 runs): miss/mel/ref/break/domainAUC/ECE/ESS
+default (logreg C.1 PCA64) .046/.080/.926/.37/.941/.014/27.8
+sigmoid-calibrated logreg .057/.090/.912/.426/.936/.018/58.5
+isotonic-calibrated logreg .051/.085/.919/.389/.948/.009/40.9
+gradient boosting (PCA64) .080/.103/.888/.63/.967/.042/55.2
+no PCA (full standardized embedding, logreg) .043/.068/.937/.278/.971/.024/24.4
+by site miss/ref/break: gboost B .107/.845/.667 M .099/.869/.889 P .035/.950/.333; isotonic B .049/.902/.389 M .083/.883/.667 P .020/.972/.111; no_pca B .038/.938/.111 M .081/.888/.722 P .009/.985/0; sigmoid B .058/.893/.444 M .085/.882/.667 P .029/.963/.167
+## Y2 excluded list (release_v2/excluded_images.csv) counts match pipeline log exactly
+HAM 1 not dermoscopic; BCN 1470 unmappable + 65 near-dup; MILK 5240 not dermoscopic + 89 unmappable + 985 shared ID + 17 near-dup; PAD 15 near-dup
