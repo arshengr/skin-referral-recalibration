@@ -47,10 +47,17 @@ notebooks/
                                              weight diagnostics, sensitivity, EM diagnostics, refusal baselines,
                                              hierarchical bootstrap, class-specific misses, cohort flow
   skin_referral_leakage_seeds_kaggle.ipynb   Leakage audit repeated for seeds 43 and 44 (GPU)
-splits/                 SHA-256 checksums of the lesion-level split manifests (the CSV files are available on request)
+  skin_referral_revision_extra_kaggle.ipynb  Actinic-keratosis CIs, mixed models, environment and release files
+splits/                 SHA-256 checksums of the lesion-level split manifests (files in the release dataset below)
 figures/                Output figures
 results/                Summary tables, incl. results/revision_analyses.md
 ```
+
+## Release files
+
+Analysis manifests, per-image scores, WCP weights, thresholds and decisions for every model and seed, the
+adaptation/evaluation split membership, SHA-256 checksums and the environment file are in the Kaggle dataset
+https://www.kaggle.com/datasets/arshadsaeed16/skin-referral-recalibration-release-files (no images).
 
 ## Data
 
