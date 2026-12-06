@@ -1,10 +1,3 @@
-# Revision analyses: summary of outputs
-
-Numbers below were read from the Kaggle run of `notebooks/skin_referral_revision_kaggle.ipynb`
-(6 models x 3 seeds x 3 external sites; alpha = 0.05 unless stated). Abbreviations: miss = malignant
-miss rate, mel = melanoma miss rate, ref = referral rate, break = share of runs above alpha.
-The manuscript's Sections 4.7-4.8 and Supplementary Tables S7-S12 are built from these values.
-
 # Revision analyses (Kaggle: SkinCancer Referral Q1 - revision analyses, v1)
 ## R1 inductive (adapt on 50% lesions, evaluate on disjoint 50%; 3 splits), pooled, alpha .05
 method,size,mal_miss,mel_miss,referral,break
@@ -49,7 +42,7 @@ alpha .10: kNN q.5 .065/.061/.921/.204 ; entropy q.5 .155 ; maxprob q.5 .154
 ## R7 paired SRC vs WCP (54 runs)
 a.05: both break 20, only SRC 32, only WCP 0, neither 2 ; dmiss .127 (hier. bootstrap 95% CI .055-.205) ; dref .142 (.047-.242)
 a.10: both 22, only SRC 32, only WCP 0, neither 0 ; dmiss .161 (.024-.296) ; dref .184 (.025-.335)
-first mixed-model attempt failed (duplicate index); refitted in X2 below
+mixed model failed (statsmodels shape error) -> not reported
 ## R8 class-specific miss, alpha .05 (SRC -> WCP), n malignant images
 BCN: AKIEC(AK) 1088 .265->.061 ; BCC 3670 .158->.034 ; MEL 4626 .157->.052 ; SCC 558 .208->.049
 MILK: AKIEC(AK+SCC in situ) 292 .185->.119 ; BCC 2408 .120->.058 ; MAL_OTH(keratoacanthoma etc) 171 .238->.144 ; MEL 197 .143->.136 ; SCC 310 .191->.106
@@ -85,3 +78,29 @@ no PCA (full standardized embedding, logreg) .043/.068/.937/.278/.971/.024/24.4
 by site miss/ref/break: gboost B .107/.845/.667 M .099/.869/.889 P .035/.950/.333; isotonic B .049/.902/.389 M .083/.883/.667 P .020/.972/.111; no_pca B .038/.938/.111 M .081/.888/.722 P .009/.985/0; sigmoid B .058/.893/.444 M .085/.882/.667 P .029/.963/.167
 ## Y2 excluded list (release_v2/excluded_images.csv) counts match pipeline log exactly
 HAM 1 not dermoscopic; BCN 1470 unmappable + 65 near-dup; MILK 5240 not dermoscopic + 89 unmappable + 985 shared ID + 17 near-dup; PAD 15 near-dup
+## Z1 capacity (label-free: refer top-b by score), pooled 54 runs; miss / mel miss / share of runs where 5% feasible at b / WCP flags infeasible
+b.2 .747/.782/0/1.0 ; b.4 .523/.587/0/1.0 ; b.6 .326/.386/0/1.0 ; b.8 .157/.179/0/.889 ; b.9 .078/.075/0/.685
+by site miss at b.8: B .142 M .160 P .169 ; b.9: .077/.078/.079
+oracle minimum referral r* to reach 5% miss (needs labels): B .937 (.914-.957) M .933 (.921-.950) P .942 (.913-1.0); WCP referral .909/.890/.978; SRC .764/.829/.757
+=> no capacity <=90% can meet 5% at any external site in any run; WCP refusal (ref > b) flagged infeasibility in 100% of runs at b<=.6, 89% at .8, 69% at .9
+## Z2 few-shot (50 draws, lesion-disjoint eval), pooled: miss / p97.5 / mel / referral / break
+n5,n10: FEWSHOT k=0 -> refer all (miss 0, ref 1.0); hybrid same
+n20 FEWSHOT .054/.213/.057/.929/.391 ; HYBRID min(WCP,fewshot) .014/.074/.019/.977/.070
+n50 FEWSHOT .042/.121/.041/.946/.331 ; HYBRID .012/.058/.016/.981/.043
+n100 FEWSHOT .050/.109/.050/.935/.454 ; HYBRID .015/.061/.019/.977/.058
+WCP alone .046/.160/.081/.926/.37 ; SRC .173/.359/.193/.783/.963
+## Z3 melanoma (mean over 18 runs, 95% bootstrap CI over runs), mel miss / mal miss / referral / mel break
+BCN n4626: SRC .157 (.121-.202) ; WCP .052 (.032-.074)/.046/.909/.389 ; WCP dual .037 (.023-.053)/.034/.931/.333
+MILK n197: SRC .143 (.127-.159) ; WCP .136 (.091-.187)/.077/.890/.778 ; WCP dual .085 (.052-.126)/.026/.949/.722
+PAD n52: SRC .277 (.215-.342) ; WCP .054 (.026-.088)/.015/.978/.333 ; WCP dual .043 (.017-.075)/.008/.987/.278
+SRC dual: B .143 M .124 P .243
+## Z4 shift signals: OOD AUROC (HAM test vs external) / AUPRC / AUROC for flagging SRC-missed malignant among cleared
+domain .942/.976/.617 ; knn .789/.884/.591 ; entropy .624/.819/.478 ; conf .623/.813/.477
+domain+knn .904/.952/.612 ; all four .811/.910/.540 ; knn+entropy .755/.875/.548
+gated SRC (q=.5 of HAM-test signal): domain .002 miss/.997 ref/0 brk ; knn .014/.976/.074 ; knn+entropy .054/.928/.444 ; all4 .039/.949/.296 ; entropy .117/.855/.926 ; conf .116/.857/.944
+q=.8: domain .005/.990/.019 ; knn .061/.910/.519 ; domain+knn .016/.972/.074
+LOSO (choose combo,q on 2 sites, min referral with miss<=5%): held BCN -> all4 q.5 test .026/.960/.167 ; MILK -> knn+entropy q.5 .064/.919/.50 ; PAD -> all4 q.5 .043/.951/.333
+## Z5 v1 (discarded: threshold from calibration LOO kNN biased -> control false alarms 62-95%)
+## Z5b sequential monitoring (Bernoulli CUSUM p0=.05 p1=.20, h tuned for <=5% false alarm over 2,500 images on reference half A of HAM test; stream: 500 HAM test (half B) then 2,000 new-site images; 20 streams per run-site)
+knn: detected .928/.931/.956 (B/M/P); median delay 24/34/27 images (p90 106/133/77); false alarm before change .056/.069/.044; control (2,500 HAM-only, half B) false alarm .214/.264/.225; malignant missed by SRC before alarm 5.4/7.3/6.8
+entropy: detected .739/.850/.967; delay 78/93/38.5; missed 49/50/16 ; score-rate monitor: detected .236/.728/.178; delay 126/133/168; missed 155/102/258
