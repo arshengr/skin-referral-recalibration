@@ -1,8 +1,8 @@
-# Safe Skin Cancer Referral at New Sites Without Local Labels
+# Skin Cancer Referral at New Sites Without Local Labels
 
 Code for the paper:
 
-> **Safe skin cancer referral at new sites without local labels: workload floors, label-efficient certification and shift monitoring across three external cohorts**
+> **Skin cancer referral at new sites without local labels: workload floors, few-label calibration and shift monitoring across three external cohorts**
 > Arshad Saeed, Saira Afzal, Tahira Afzal, Mubashir Hussain (submitted, 2026)
 
 **Corresponding author:** Arshad Saeed, School of Information Sciences and Engineering, Bay Atlantic University, Washington, DC, USA (asaeed@stu.bau.edu)

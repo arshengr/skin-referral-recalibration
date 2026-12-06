@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "Label-free recalibration of skin cancer referral thresholds under site shift: a multi-cohort external validation"
+title: "Skin cancer referral at new sites without local labels: workload floors, few-label calibration and shift monitoring across three external cohorts"
 authors:
   - family-names: Saeed
     given-names: Arshad
