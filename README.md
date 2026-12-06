@@ -1,8 +1,8 @@
-# Label-Free Recalibration of Skin Cancer Referral Thresholds
+# Safe Skin Cancer Referral at New Sites Without Local Labels
 
 Code for the paper:
 
-> **Label-free recalibration of skin cancer referral thresholds under site shift: a multi-cohort external validation**
+> **Safe skin cancer referral at new sites without local labels: workload floors, label-efficient certification and shift monitoring across three external cohorts**
 > Arshad Saeed, Saira Afzal, Tahira Afzal, Mubashir Hussain (submitted, 2026)
 
 **Corresponding author:** Arshad Saeed, School of Information Sciences and Engineering, Bay Atlantic University, Washington, DC, USA (asaeed@stu.bau.edu)
@@ -49,6 +49,8 @@ notebooks/
   skin_referral_leakage_seeds_kaggle.ipynb   Leakage audit repeated for seeds 43 and 44 (GPU)
   skin_referral_revision_extra_kaggle.ipynb  Actinic-keratosis CIs, mixed models, environment and release files
   skin_referral_revision_extra2_kaggle.ipynb Domain-classifier specification/calibration sensitivity; excluded-image list
+  skin_referral_extensions_kaggle.ipynb      Workload floor, fixed capacity, few-label rule, melanoma threshold, shift signals (LOSO)
+  skin_referral_monitoring_kaggle.ipynb      Sequential CUSUM monitoring of deployment streams
 splits/                 SHA-256 checksums of the lesion-level split manifests (files in the release dataset below)
 figures/                Output figures
 results/                Summary tables, incl. results/revision_analyses.md
