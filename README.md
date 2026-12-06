@@ -43,8 +43,13 @@ src/
   fig1_study_design.py  Figure 1
 notebooks/
   skin_referral_kaggle.ipynb   Full pipeline in one notebook (Kaggle, GPU T4, Internet ON)
-splits/                 Lesion-level split files with SHA-256 checksums (added after the final run)
+  skin_referral_revision_kaggle.ipynb        Revision analyses (CPU): deployment-faithful split, disjoint ORACLE,
+                                             weight diagnostics, sensitivity, EM diagnostics, refusal baselines,
+                                             hierarchical bootstrap, class-specific misses, cohort flow
+  skin_referral_leakage_seeds_kaggle.ipynb   Leakage audit repeated for seeds 43 and 44 (GPU)
+splits/                 SHA-256 checksums of the lesion-level split manifests (the CSV files are available on request)
 figures/                Output figures
+results/                Summary tables, incl. results/revision_analyses.md
 ```
 
 ## Data
