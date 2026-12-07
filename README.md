@@ -25,6 +25,7 @@ Decisions are made **per image**; confidence intervals resample whole lesions. A
 | Does WCP still work when fitted on an earlier unlabelled batch (deployment-faithful)? | Section 4.7, Table 6 | `skin_referral_revision_kaggle.ipynb` |
 | Lesion-disjoint ORACLE, weight diagnostics, refusal baselines, class-specific misses | Sections 4.7-4.8, Tables 7, S7-S12 | `skin_referral_revision_kaggle.ipynb`, `skin_referral_revision_extra_kaggle.ipynb`, `skin_referral_revision_extra2_kaggle.ipynb` |
 | How much referral is unavoidable (oracle workload floor) and what does fixed capacity cost? | Section 4.9, Table 8, Fig. 6A | `skin_referral_extensions_kaggle.ipynb` (Z1) |
+| Does a stronger model (fine-tuned DINOv2) lower the workload floor? | Section 4.9, Table S21 | `skin_referral_strong_model_kaggle.ipynb`; results in `results/strong_model.md` |
 | How many local labels are needed (few-label rule)? | Section 4.10, Table 9, Fig. 6B | `skin_referral_extensions_kaggle.ipynb` (Z2) |
 | Melanoma-specific threshold | Section 4.11, Table S16 | `skin_referral_extensions_kaggle.ipynb` (Z3) |
 | Per-image shift signals and leave-one-site-out gates | Section 4.12, Table S17 | `skin_referral_extensions_kaggle.ipynb` (Z4) |
