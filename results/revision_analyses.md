@@ -104,3 +104,20 @@ LOSO (choose combo,q on 2 sites, min referral with miss<=5%): held BCN -> all4 q
 ## Z5b sequential monitoring (Bernoulli CUSUM p0=.05 p1=.20, h tuned for <=5% false alarm over 2,500 images on reference half A of HAM test; stream: 500 HAM test (half B) then 2,000 new-site images; 20 streams per run-site)
 knn: detected .928/.931/.956 (B/M/P); median delay 24/34/27 images (p90 106/133/77); false alarm before change .056/.069/.044; control (2,500 HAM-only, half B) false alarm .214/.264/.225; malignant missed by SRC before alarm 5.4/7.3/6.8
 entropy: detected .739/.850/.967; delay 78/93/38.5; missed 49/50/16 ; score-rate monitor: detected .236/.728/.178; delay 126/133/168; missed 155/102/258
+
+## L1 Leakage audit, seeds 42-44 (image-level "leaky" vs lesion-level split; HAM10000 internal test and calibration sets)
+Kaggle notebook "SkinCancer Referral Q1 - leakage audit seeds 43 44", Version 3 (GPU T4 x2, 6,749 s). Seed 42 from the main pipeline; EfficientNet-B3 in fp32.
+model,seed,test_balacc_leaky,test_balacc_lesion,test_diff_pts,cal_balacc_leaky,cal_balacc_lesion,cal_diff_pts,auroc_leaky,auroc_lesion
+resnet50,42,0.6698,0.6732,-0.34,0.7503,0.6599,9.04,0.9018,0.9128
+resnet50,43,0.6238,0.7248,-10.10,0.6885,0.6571,3.14,0.8718,0.9242
+resnet50,44,0.7157,0.6896,2.61,0.6952,0.6809,1.43,0.8990,0.8913
+mobilenetv2,42,0.5697,0.5556,1.41,0.5857,0.5841,0.16,0.8486,0.8606
+mobilenetv2,43,0.5661,0.5731,-0.70,0.6035,0.5576,4.59,0.8780,0.8676
+mobilenetv2,44,0.5591,0.5749,-1.58,0.5311,0.5280,0.31,0.8269,0.8462
+xception,42,0.6750,0.6469,2.81,0.7161,0.6753,4.08,0.8540,0.8888
+xception,43,0.7193,0.6649,5.44,0.7258,0.6441,8.17,0.9188,0.8996
+xception,44,0.6960,0.6768,1.92,0.7001,0.6661,3.40,0.9168,0.8922
+efficientnet_b3,42,0.5715,0.5683,0.32,0.6263,0.5821,4.42,0.8444,0.8359
+efficientnet_b3,43,0.6198,0.6010,1.88,0.6157,0.5465,6.92,0.8690,0.8332
+efficientnet_b3,44,0.6017,0.5600,4.17,0.5608,0.5029,5.79,0.8399,0.7854
+Summary over 12 pairs: test difference mean +0.65 pts (range -10.10 to +5.44); calibration-set inflation in 12/12 pairs, mean +4.29 pts (0.16 to 9.04); AUROC difference -0.05 to +0.05.
