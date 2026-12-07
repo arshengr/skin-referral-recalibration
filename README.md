@@ -15,6 +15,23 @@ At α = 5%, a threshold calibrated on HAM10000 missed **17.3%** of malignant les
 
 Decisions are made **per image**; confidence intervals resample whole lesions. A lesion-level sensitivity analysis (a lesion is referred if any of its images is referred) is in `notebooks/skin_referral_lesion_level_kaggle.ipynb`.
 
+
+## What each analysis answers
+
+| Question | Where in the paper | Notebook |
+|---|---|---|
+| Does a source-tuned referral threshold keep its 5% miss target at new sites? | Sections 4.3-4.5, Tables 4-5 | `skin_referral_analysis_v2_kaggle.ipynb` |
+| Does image-level splitting of HAM10000 leak? (seeds 42-44) | Section 4.1, Table 2, Table S20 | `skin_referral_leakage_seeds_kaggle.ipynb` |
+| Does WCP still work when fitted on an earlier unlabelled batch (deployment-faithful)? | Section 4.7, Table 6 | `skin_referral_revision_kaggle.ipynb` |
+| Lesion-disjoint ORACLE, weight diagnostics, refusal baselines, class-specific misses | Sections 4.7-4.8, Tables 7, S7-S12 | `skin_referral_revision_kaggle.ipynb`, `skin_referral_revision_extra_kaggle.ipynb`, `skin_referral_revision_extra2_kaggle.ipynb` |
+| How much referral is unavoidable (oracle workload floor) and what does fixed capacity cost? | Section 4.9, Table 8, Fig. 6A | `skin_referral_extensions_kaggle.ipynb` (Z1) |
+| How many local labels are needed (few-label rule)? | Section 4.10, Table 9, Fig. 6B | `skin_referral_extensions_kaggle.ipynb` (Z2) |
+| Melanoma-specific threshold | Section 4.11, Table S16 | `skin_referral_extensions_kaggle.ipynb` (Z3) |
+| Per-image shift signals and leave-one-site-out gates | Section 4.12, Table S17 | `skin_referral_extensions_kaggle.ipynb` (Z4) |
+| Sequential (CUSUM) monitoring of a deployment stream | Section 4.13, Table S18 | `skin_referral_monitoring_kaggle.ipynb` |
+
+All numbers are also listed in `results/revision_analyses.md`.
+
 ## What this repository does
 
 A skin cancer classifier is trained on HAM10000 and used as a **referral tool**: it auto-clears low-risk lesions and refers the rest to a dermatologist, with the promise that no more than α (for example 5%) of malignant lesions are auto-cleared.
